@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Smartphone, Zap } from "lucide-react";
-import { calculators } from "@/data/calculators";
-import { CalculatorGrid } from "@/components/CalculatorGrid";
+import { decisionTools } from "@/data/decisionTools";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
@@ -9,48 +7,109 @@ export default function HomePage() {
   return (
     <>
       <Header />
+
       <main>
-        <section className="bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 text-white">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-8 lg:grid-cols-2 lg:py-24">
-            <div>
-              <p className="font-semibold text-emerald-300">Finance Calculator Hub</p>
-              <h1 className="mt-4 text-4xl font-black tracking-tight md:text-6xl">Build smarter money decisions with simple calculators.</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-                SIP, EMI, GST, tax, retirement, goal planning and more calculators in one fast website.
+        <section className="bg-slate-950 px-4 py-16 text-white md:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-5xl">
+              <p className="text-sm font-bold uppercase tracking-widest text-emerald-300">
+                Finance Decision Hub
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/calculators/sip" className="inline-flex items-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 font-bold text-white transition hover:bg-emerald-400">
-                  Start with SIP <ArrowRight size={18} />
+
+              <h1 className="mt-4 text-5xl font-black tracking-tight md:text-7xl">
+                Plan Better. Borrow Smarter. Invest Wisely.
+              </h1>
+
+              <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
+                Stop using calculators only for numbers. Use decision tools to
+                compare, plan and understand what your money choices really mean.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link href="/ask" className="rounded-full bg-emerald-600 px-6 py-3 font-bold hover:bg-emerald-700">
+                  Ask Finance AI
                 </Link>
-                <Link href="/articles" className="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-5 py-3 font-bold text-white ring-1 ring-white/20 transition hover:bg-white/20">
-                  Read Articles
-                </Link>
+
+                <a href="#tools" className="rounded-full bg-slate-800 px-6 py-3 font-bold hover:bg-slate-700">
+                  Explore Decision Tools
+                </a>
               </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-              {[{ icon: Zap, title: "Fast MVP", text: "No backend needed in v1" }, { icon: Smartphone, title: "Responsive", text: "Works on mobile and desktop" }, { icon: ShieldCheck, title: "Disclaimer Ready", text: "Clear user guidance included" }].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div key={item.title} className="rounded-3xl bg-white/10 p-5 ring-1 ring-white/15">
-                    <Icon className="text-emerald-300" />
-                    <h3 className="mt-4 font-bold">{item.title}</h3>
-                    <p className="mt-2 text-sm text-slate-300">{item.text}</p>
-                  </div>
-                );
-              })}
             </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className="font-semibold text-emerald-700">All calculators</p>
-              <h2 className="mt-2 text-3xl font-black text-slate-950">Choose a calculator</h2>
+        <section id="tools" className="px-4 py-12 md:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-widest text-emerald-600">
+                  Decision Tools
+                </p>
+
+                <h2 className="mt-2 text-4xl font-black text-slate-950">
+                  10 tools people will actually share
+                </h2>
+              </div>
+
+              <p className="max-w-2xl text-slate-600">
+                Compare loans, SIPs, salary offers, retirement plans, FIRE goals,
+                car affordability and rent vs buy decisions.
+              </p>
             </div>
-            <p className="max-w-xl text-sm leading-6 text-slate-600">Each calculator has a dedicated SEO route and reusable formula logic for easy expansion.</p>
+
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {decisionTools.map((tool) => (
+                <Link key={tool.key} href={`/tools/${tool.key}`} className="group rounded-3xl border p-8 hover:border-emerald-600">
+                  <p className="text-sm font-bold text-emerald-600">
+                    {tool.category}
+                  </p>
+
+                  <h3 className="mt-3 text-2xl font-black text-slate-950 group-hover:text-emerald-700">
+                    {tool.shortTitle}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-6 text-slate-600">
+                    {tool.description}
+                  </p>
+
+                  <p className="mt-5 text-sm font-black text-slate-950">
+                    Open tool →
+                  </p>
+                </Link>
+              ))}
+            </div>
           </div>
-          <CalculatorGrid calculators={calculators} />
+        </section>
+
+        <section className="px-4 pb-16 md:px-8">
+          <div className="mx-auto max-w-7xl rounded-3xl bg-emerald-50 p-8">
+            <h2 className="text-3xl font-black text-slate-950">
+              Why this is different
+            </h2>
+
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
+              <div className="rounded-3xl bg-white p-6">
+                <h3 className="font-black text-slate-950">Decision-first</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  The platform helps users make financial decisions, not just calculate numbers.
+                </p>
+              </div>
+
+              <div className="rounded-3xl bg-white p-6">
+                <h3 className="font-black text-slate-950">India-focused</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Built around Indian users, Indian salaries, Indian loans and Indian planning needs.
+                </p>
+              </div>
+
+              <div className="rounded-3xl bg-white p-6">
+                <h3 className="font-black text-slate-950">Shareable results</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Every result is designed to be useful, memorable and easy to share.
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
       <Footer />
